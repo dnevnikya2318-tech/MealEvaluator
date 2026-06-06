@@ -1,0 +1,41 @@
+﻿<Window x:Class="MealEvaluator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MealEvaluator"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- CanUserAddRows="True" позволяет пользователю добавлять новые строки -->
+        <!-- CanUserDeleteRows="True" позволяет удалять строки кнопкой Delete -->
+        <DataGrid x:Name="ingredientsDataGrid" 
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="True" 
+                  CanUserDeleteRows="True"
+                  Grid.Row="0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name, UpdateSourceTrigger=LostFocus}" Width="2*"/>
+                <DataGridTextColumn Header="Вес (г)" Binding="{Binding Weight, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                <DataGridTextColumn Header="Калории" Binding="{Binding Calories, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                <DataGridTextColumn Header="Белки" Binding="{Binding Protein, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                <DataGridTextColumn Header="Жиры" Binding="{Binding Fat, UpdateSourceTrigger=LostFocus}" Width="*"/>
+                <DataGridTextColumn Header="Углеводы" Binding="{Binding Carbs, UpdateSourceTrigger=LostFocus}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Кнопка для демонстрации того, что данные сохранились в коде -->
+        <Button Grid.Row="1" 
+                Content="Показать результат" 
+                Click="Button_Click" 
+                Margin="0,10,390,0" 
+                Padding="10,5"/>
+        <CheckBox Content="Нагрев" IsChecked="{Binding IsHeated, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="417,15,0,0" Grid.Row="1" VerticalAlignment="Top" Checked="CheckBox_Checked_1"/>
+        <TextBox HorizontalAlignment="Left" Margin="568,15,0,0" Grid.Row="1" TextWrapping="Wrap" Text="{Binding Weight, UpdateSourceTrigger=LostFocus}" VerticalAlignment="Top" Width="120"/>
+    </Grid>
+</Window>
